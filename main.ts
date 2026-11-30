@@ -26,6 +26,9 @@ function validateEntry(line: string): void {
   if (!line.trim()) {
     throw new Error("entry must not be only whitespace");
   }
+  if (line !== line.trim()) {
+    throw new Error("entry must not start or end with whitespace");
+  }
   if (line.includes("\n")) {
     throw new Error("entry must be a single line");
   }
